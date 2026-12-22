@@ -1,0 +1,15 @@
+{
+  "name": "kikati-website",
+  "version": "1.0.0",
+  "description": "موقع كيكتي KIKATI - متجر كيكة الدخن مع لوحة تحكم كاملة",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.18.0"
+  }
+}

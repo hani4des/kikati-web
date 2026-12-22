@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كيكتي KIKATI | كيكة الدخن بالتمر واللوتس والنوتيلا والجالكسي</title>
+<meta name="description" content="كيكتي - كيكة دخن طبيعية وصحية بنكهات التمر واللوتس والنوتيلا والجالكسي. اطلب الآن عبر واتساب.">
+<meta property="og:title" content="كيكتي KIKATI">
+<meta property="og:description" content="كيكة دخن... لذة طبيعية وفوائد تدوم">
+<meta property="og:image" content="assets/images/banner-dates-health.jpg">
+<link rel="icon" href="assets/images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="loader"><img src="assets/images/logo.png" alt="كيكتي"><div class="loader-bar"><span></span></div></div>
+<canvas id="sparkles"></canvas>
+<div class="announce" id="announce"></div>
+
+<header id="header">
+  <a class="brand" href="#home"><img src="assets/images/logo.png" alt="شعار كيكتي"><span><b id="brandName">كيكتي</b><small id="brandEn">KIKATI</small></span></a>
+  <nav id="nav">
+    <a href="#home">الرئيسية</a><a href="#products">منتجاتنا</a><a href="#offers">العروض</a>
+    <a href="#about">من نحن</a><a href="#services">ماذا نقدّم</a><a href="#faq">الأسئلة الشائعة</a><a href="#contact">تواصل معنا</a>
+  </nav>
+  <div class="head-actions">
+    <button class="icon-btn" id="searchBtn" aria-label="بحث">🔍</button>
+    <button class="cart-btn" id="cartBtn">🛒 <span>السلة</span> <b id="cartCount">0</b></button>
+    <button class="icon-btn burger" id="burger" aria-label="القائمة">☰</button>
+  </div>
+</header>
+
+<main id="home">
+  <!-- البطل -->
+  <section class="hero">
+    <div class="hero-copy reveal">
+      <span class="pill">🌿 مكونات طبيعية 100% · خالية من الجلوتين</span>
+      <h1 id="heroTitle">كيكة دخن تليق بذوقك</h1>
+      <h2 id="heroSubtitle">لذة طبيعية... وفوائد تدوم</h2>
+      <p id="heroText"></p>
+      <div class="hero-cta">
+        <a href="#products" class="btn btn-pink">اطلب الآن 🍰</a>
+        <a href="#offers" class="btn btn-ghost">شوف العروض</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>+4</b><span>نكهات شهية</span></div>
+        <div><b>40 ر.س</b><span>تبدأ الأسعار من</span></div>
+        <div><b>100%</b><span>مكونات طبيعية</span></div>
+      </div>
+    </div>
+    <div class="hero-slider reveal" id="heroSlider">
+      <div class="slides" id="slides"></div>
+      <button class="slide-arrow prev" id="slidePrev" aria-label="السابق">›</button>
+      <button class="slide-arrow next" id="slideNext" aria-label="التالي">‹</button>
+      <div class="dots" id="dots"></div>
+      <div class="hero-badge">طبيعي<br>صحي<br>ولذيذ 💗</div>
+    </div>
+  </section>
+
+  <div class="marquee"><div class="marquee-track" id="marquee"></div></div>
+
+  <!-- المميزات -->
+  <section class="features reveal" id="why">
+    <h2 class="sec-title" id="whyTitle">ليش كيكتي؟</h2>
+    <div class="feat-grid">
+      <div class="feat"><span>🌾</span><h3>غنية بالألياف</h3><p>تحسّن الهضم وتمنحك شعورًا بالشبع</p></div>
+      <div class="feat"><span>⚡</span><h3>طاقة تدوم</h3><p>مصدر طبيعي للطاقة يمدّك بالنشاط طوال اليوم</p></div>
+      <div class="feat"><span>💪</span><h3>معادن مهمة</h3><p>حديد ومغنيسيوم لدعم صحة الجسم</p></div>
+      <div class="feat"><span>🚫🌾</span><h3>خالية من الجلوتين</h3><p>مناسبة لمن يعانون من حساسية الجلوتين</p></div>
+      <div class="feat"><span>❤️</span><h3>صحة القلب</h3><p>تساعد في خفض الكوليسترول ودعم القلب</p></div>
+      <div class="feat"><span>🧠</span><h3>صحة الدماغ</h3><p>تدعم التركيز والذاكرة بعناصرها الغذائية</p></div>
+    </div>
+  </section>
+
+  <!-- المنتجات -->
+  <section class="products" id="products">
+    <h2 class="sec-title reveal">منتجاتنا 🍰</h2>
+    <p class="sec-sub reveal">اختر نكهتك المفضلة وأضفها للسلة، واطلب بضغطة زر</p>
+    <div class="toolbar reveal">
+      <div class="filters" id="filters"></div>
+      <div class="tool-row">
+        <input id="searchInput" type="search" placeholder="ابحث عن نكهة...">
+        <select id="sortSelect">
+          <option value="featured">الأبرز</option><option value="priceAsc">السعر: من الأقل</option>
+          <option value="priceDesc">السعر: من الأعلى</option><option value="name">الاسم</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid" id="productGrid"></div>
+    <p class="empty" id="noProducts" hidden>لا توجد منتجات مطابقة لبحثك 😢</p>
+  </section>
+
+  <!-- العروض -->
+  <section class="offers" id="offers">
+    <h2 class="sec-title reveal">عروضنا الخاصة 🎁</h2>
+    <div id="offersWrap"></div>
+  </section>
+
+  <!-- من نحن -->
+  <section class="about" id="about">
+    <div class="about-img reveal"><img id="aboutImage" alt="كيكة دخن كيكتي" loading="lazy"></div>
+    <div class="about-copy reveal">
+      <h2 class="sec-title right" id="aboutTitle">حكاية كيكتي</h2>
+      <p id="aboutText"></p>
+      <ul class="check-list">
+        <li>✅ مكونات طبيعية بدون مواد حافظة</li>
+        <li>✅ تُخبز طازجة عند الطلب</li>
+        <li>✅ تغليف فخم يليق بالهدايا والمناسبات</li>
+        <li>✅ طلب سريع عبر واتساب</li>
+      </ul>
+      <a href="#products" class="btn btn-pink">جرّبها اليوم</a>
+    </div>
+  </section>
+
+  <!-- ماذا نقدم -->
+  <section class="services" id="services">
+    <h2 class="sec-title reveal" id="servicesTitle">ماذا نقدّم؟</h2>
+    <div class="feat-grid reveal">
+      <div class="feat"><span>🍰</span><h3>كيكات طازجة</h3><p>كيكة دخن تُخبز يوميًا بمكونات طبيعية</p></div>
+      <div class="feat"><span>🎂</span><h3>طلبات مناسبات</h3><p>كيكات خاصة لأفراحكم ومناسباتكم السعيدة</p></div>
+      <div class="feat"><span>🎁</span><h3>علب هدايا</h3><p>تغليف أنيق يليق بمن تحب</p></div>
+      <div class="feat"><span>🌙</span><h3>منتجات موسمية</h3><p>نكهات وإصدارات محدودة في المواسم</p></div>
+    </div>
+  </section>
+
+  <!-- آراء العملاء -->
+  <section class="testimonials">
+    <h2 class="sec-title reveal">وش قالوا عنا؟ 💬</h2>
+    <div class="grid" id="testiGrid"></div>
+  </section>
+
+  <!-- الأسئلة -->
+  <section class="faq" id="faq">
+    <h2 class="sec-title reveal">الأسئلة الشائعة</h2>
+    <div class="faq-wrap" id="faqWrap"></div>
+  </section>
+
+  <!-- التواصل -->
+  <section class="contact" id="contact">
+    <h2 class="sec-title reveal">تواصل معنا 📞</h2>
+    <div class="contact-grid">
+      <div class="contact-info reveal" id="contactInfo"></div>
+      <form class="contact-form reveal" id="contactForm">
+        <h3>أرسل لنا رسالة</h3>
+        <input name="name" required placeholder="اسمك الكريم">
+        <input name="phone" placeholder="رقم جوالك">
+        <textarea name="text" required rows="4" placeholder="رسالتك..."></textarea>
+        <button class="btn btn-pink" type="submit">إرسال الرسالة</button>
+      </form>
+    </div>
+    <form class="newsletter reveal" id="newsletterForm">
+      <h3>اشترك في نشرتنا 📩</h3><p>جديد النكهات والعروض يوصلك أول بأول</p>
+      <div><input type="email" name="email" required placeholder="بريدك الإلكتروني"><button class="btn btn-brown" type="submit">اشترك</button></div>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <img src="assets/images/logo.png" alt="كيكتي" class="foot-logo">
+  <p id="footTagline"></p>
+  <div class="foot-links" id="footLinks"></div>
+  <p class="copy">© <span id="year"></span> كيكتي KIKATI - جميع الحقوق محفوظة · <a href="admin.html">لوحة التحكم</a></p>
+</footer>
+
+<a class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="واتساب">💬</a>
+
+<!-- سلة التسوق -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="cartDrawer" aria-label="سلة التسوق">
+  <div class="drawer-head"><h3>🛒 سلة التسوق</h3><button class="icon-btn" id="closeCart">✕</button></div>
+  <div class="drawer-body" id="cartItems"></div>
+  <div class="drawer-foot">
+    <div class="coupon-row"><input id="couponInput" placeholder="كود الخصم (جرّب KIKATI10)"><button class="btn btn-ghost small" id="applyCoupon">تطبيق</button></div>
+    <div class="totals" id="cartTotals"></div>
+    <button class="btn btn-pink big" id="checkoutBtn">إتمام الطلب ✅</button>
+  </div>
+</aside>
+
+<!-- إتمام الطلب -->
+<div class="modal" id="checkoutModal">
+  <div class="modal-card">
+    <button class="icon-btn modal-x" data-close>✕</button>
+    <h3>إتمام الطلب 🍰</h3>
+    <form id="checkoutForm">
+      <input name="name" required placeholder="الاسم الكامل *">
+      <input name="phone" required placeholder="رقم الجوال *">
+      <div class="two">
+        <input name="city" placeholder="المدينة">
+        <select name="method"><option>توصيل</option><option>استلام</option></select>
+      </div>
+      <input name="address" placeholder="العنوان (الحي - الشارع)">
+      <textarea name="notes" rows="2" placeholder="ملاحظات على الطلب (اختياري)"></textarea>
+      <div class="totals" id="checkoutTotals"></div>
+      <button class="btn btn-wa big" type="submit">تأكيد الطلب عبر واتساب 💬</button>
+      <p class="hint">سيتم حفظ طلبك وإرسال تفاصيله لنا عبر واتساب، والدفع عند الاستلام.</p>
+    </form>
+  </div>
+</div>
+
+<!-- عرض سريع -->
+<div class="modal" id="quickModal">
+  <div class="modal-card wide">
+    <button class="icon-btn modal-x" data-close>✕</button>
+    <div id="quickBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="js/app.js"></script>
+</body>
+</html>
