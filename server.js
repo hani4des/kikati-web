@@ -31,7 +31,10 @@ function seed() {
       instagram: '', tiktok: '', x: '', deliveryFee: 15, freeDeliveryOver: 150,
       seoTitle: 'كيكتي KIKATI | كيكة الدخن بالتمر واللوتس والنوتيلا والجالكسي',
       seoDescription: 'كيكتي - كيكة دخن طبيعية وصحية بنكهات التمر واللوتس والنوتيلا والجالكسي. اطلب الآن عبر واتساب.',
-      announcement: 'توصيل مجاني للطلبات فوق 150 ريال 🚚'
+      announcement: 'توصيل مجاني للطلبات فوق 150 ريال 🚚',
+      welcomeTitle: 'أهلًا بك في كيكتي 🍰',
+      welcomeText: 'كيكة دخن طبيعية وصحية بنكهات تليق بذوقك، جرّبها اليوم واستمتع بلذة تدوم.',
+      welcomeCode: 'KIKATI10'
     },
     sections: {
       heroTitle: 'كيكة دخن تليق بذوقك', heroSubtitle: 'لذة طبيعية... وفوائد تدوم',
