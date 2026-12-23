@@ -272,9 +272,11 @@ $('#checkoutForm').addEventListener('submit', async ev => {
 function renderOffers() {
   $('#offersWrap').innerHTML = DATA.offers.map(o => `
     <div class="offer-card reveal in">
-      <img src="${esc(o.image)}" alt="${esc(o.title)}" loading="lazy">
+      <div class="offer-media"><img src="${esc(o.image)}" alt="${esc(o.title)}" loading="lazy"></div>
       <div class="offer-copy">
+        <span class="offer-kicker">🎁 عرض خاص</span>
         <h3>${esc(o.title)}</h3><p>${esc(o.text)}</p>
+        <div class="offer-perks"><span>🌿 مكونات طبيعية</span><span>🚫🌾 خالية من الجلوتين</span><span>🚚 طلب سريع عبر واتساب</span></div>
         ${o.endsAt ? `<div class="countdown" data-ends="${esc(o.endsAt)}"></div>` : ''}
         <a href="#products" class="btn btn-pink" style="align-self:flex-start">اطلب العرض الآن</a>
       </div>
