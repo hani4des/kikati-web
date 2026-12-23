@@ -256,6 +256,27 @@ footer{background:var(--brown);color:#ffe9c9;text-align:center;padding:3rem 4vw 
 .toast.on{transform:translate(-50%,0)}
 .fly{position:fixed;z-index:130;width:74px;height:74px;border-radius:18px;object-fit:cover;pointer-events:none;box-shadow:var(--shadow);transition:all .85s cubic-bezier(.5,-.1,.3,1)}
 
+
+/* نافذة الترحيب */
+.welcome{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:1rem;background:rgba(59,26,10,.55);backdrop-filter:blur(5px);opacity:0;transition:opacity .4s}
+.welcome.on{opacity:1}
+.welcome-card{position:relative;background:linear-gradient(170deg,#fff,var(--cream-2));border-radius:34px;padding:2.4rem 2.2rem 2rem;width:min(460px,100%);text-align:center;box-shadow:var(--shadow);border:3px dashed var(--pink-soft);transform:translateY(60px) scale(.9) rotate(-2deg);transition:transform .55s cubic-bezier(.2,.9,.3,1.25);overflow:hidden}
+.welcome.on .welcome-card{transform:none}
+.welcome-x{position:absolute;top:14px;inset-inline-end:14px;z-index:3}
+.welcome-logo{width:140px;margin:0 auto .4rem;animation:bounce 1.6s ease-in-out infinite;position:relative;z-index:1}
+.welcome-card h2{color:var(--brown);font-size:1.9rem;font-weight:900;position:relative;z-index:1}
+.welcome-card p{color:var(--muted);font-size:1.08rem;margin:.5rem 0 1.3rem;position:relative;z-index:1}
+.welcome-code{display:flex;align-items:center;justify-content:center;gap:.8rem;width:100%;background:#fff;border:2.5px dashed var(--pink);border-radius:18px;padding:.85rem 1rem;margin-bottom:1rem;transition:.3s;position:relative;z-index:1;font-family:inherit}
+.welcome-code:hover{background:var(--pink-soft);transform:scale(1.02)}
+.welcome-code span{color:var(--muted);font-weight:800}
+.welcome-code b{font-family:'Cairo';font-size:1.45rem;color:var(--pink);letter-spacing:2px}
+.welcome-code small{color:var(--gold);font-weight:800}
+.welcome-later{display:block;margin:1rem auto 0;color:var(--muted);font-weight:800;font-size:1rem;transition:.3s;position:relative;z-index:1}
+.welcome-later:hover{color:var(--pink)}
+.welcome-hearts{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.welcome-hearts i{position:absolute;bottom:-30px;font-style:normal;animation:rise linear forwards;opacity:0}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:.9}100%{transform:translateY(-480px) rotate(50deg);opacity:0}}
+
 @media(max-width:980px){
   .hero,.about,.contact-grid,.offer-card,.quick{grid-template-columns:1fr}
   .offer-media{min-height:0;aspect-ratio:16/9}
