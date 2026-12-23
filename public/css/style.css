@@ -35,11 +35,11 @@ header.scrolled{box-shadow:var(--shadow-sm);padding-top:.3rem;padding-bottom:.3r
 .brand:hover img{transform:rotate(-6deg) scale(1.08)}
 .brand b{font-family:'Cairo';font-size:1.5rem;color:var(--pink);display:block;line-height:1}
 .brand small{letter-spacing:4px;color:var(--gold);font-weight:800;font-size:.7rem}
-nav{display:flex;gap:1.3rem;margin-inline-start:auto;font-weight:700}
+nav{display:flex;gap:1.3rem;font-weight:700}
 nav a{position:relative;padding:.3rem 0}
 nav a::after{content:'';position:absolute;bottom:0;inset-inline-start:0;width:0;height:3px;border-radius:99px;background:linear-gradient(90deg,var(--pink),var(--gold));transition:.35s}
 nav a:hover{color:var(--pink)}nav a:hover::after{width:100%}
-.head-actions{display:flex;gap:.6rem;align-items:center}
+.head-actions{display:flex;gap:.6rem;align-items:center;margin-inline-start:auto}
 .icon-btn{width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:var(--shadow-sm);font-size:1.1rem;transition:.3s;display:grid;place-items:center}
 .icon-btn:hover{transform:translateY(-3px) rotate(-5deg);background:var(--pink-soft)}
 .cart-btn{background:linear-gradient(135deg,var(--pink),var(--pink-dark));color:#fff;font-weight:800;padding:.65rem 1.2rem;border-radius:99px;box-shadow:0 10px 22px rgba(236,42,122,.35);transition:.3s;display:flex;gap:.45rem;align-items:center}
