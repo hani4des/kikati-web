@@ -26,6 +26,7 @@ async function load() {
     DATA = FALLBACK; // وضع المعاينة عند فتح index.html مباشرة بدون خادم
   }
   renderAll();
+  initWelcome();
   setTimeout(() => $('#loader').classList.add('done'), 500);
   if (PREVIEW) setTimeout(() => toast('أنت في وضع المعاينة 👀 شغّل الموقع من ملف start.bat عشان تشتغل السلة والطلبات ولوحة التحكم'), 900);
 }
@@ -381,5 +382,46 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { closeModals(); clos
     requestAnimationFrame(draw);
   })(0);
 })();
+
+
+/* ---------- نافذة الترحيب ---------- */
+function initWelcome() {
+  const s = DATA.settings;
+  $('#welcomeTitle').textContent = s.welcomeTitle || 'أهلًا بك في كيكتي 🍰';
+  $('#welcomeText').textContent = s.welcomeText || 'كيكة دخن طبيعية وصحية بنكهات تليق بذوقك، جرّبها اليوم واستمتع بلذة تدوم.';
+  const code = s.welcomeCode || 'KIKATI10';
+  $('#welcomeCode').textContent = code;
+  $('#welcomeCodeBtn').style.display = code ? '' : 'none';
+  const last = Number(localStorage.getItem('kikati_welcome_at') || 0);
+  if (Date.now() - last < 24 * 60 * 60 * 1000) return; // مرة واحدة باليوم حتى لا نزعج الزائر
+  setTimeout(() => {
+    const w = $('#welcome');
+    w.hidden = false;
+    requestAnimationFrame(() => w.classList.add('on'));
+    localStorage.setItem('kikati_welcome_at', String(Date.now()));
+    const hearts = $('#welcomeHearts');
+    hearts.innerHTML = Array.from({ length: 22 }, () => {
+      const left = Math.random() * 96, size = 14 + Math.random() * 20,
+            dur = 2.6 + Math.random() * 2.4, delay = Math.random() * 1.4,
+            icon = ['💗','🍰','✨','🌸'][Math.floor(Math.random() * 4)];
+      return `<i style="inset-inline-start:${left}%;font-size:${size}px;animation-duration:${dur}s;animation-delay:${delay}s">${icon}</i>`;
+    }).join('');
+  }, 1400);
+}
+function closeWelcome() {
+  const w = $('#welcome');
+  w.classList.remove('on');
+  setTimeout(() => { w.hidden = true; }, 420);
+}
+$('#welcomeClose').onclick = closeWelcome;
+$('#welcomeLater').onclick = closeWelcome;
+$('#welcomeShop').onclick = closeWelcome;
+$('#welcome').addEventListener('click', e => { if (e.target.id === 'welcome') closeWelcome(); });
+$('#welcomeCodeBtn').onclick = async () => {
+  const code = $('#welcomeCode').textContent.trim();
+  try { await navigator.clipboard.writeText(code); } catch {}
+  coupon = code; localStorage.setItem('kikati_coupon', code); renderCart();
+  toast(`تم نسخ كود «${code}» وتفعيله في سلتك 🎁`);
+};
 
 load();

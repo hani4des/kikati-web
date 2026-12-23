@@ -203,7 +203,7 @@ function vSocial() {
 
 /* ---------- محتوى الصفحات والإعدادات ---------- */
 const SECTION_LABELS = { heroTitle:'عنوان الواجهة الرئيسي', heroSubtitle:'العنوان الفرعي', heroText:'نص الواجهة التعريفي', aboutTitle:'عنوان «من نحن»', aboutText:'قصة كيكتي', aboutImage:'صورة «من نحن» (مسار أو رابط)', whyTitle:'عنوان قسم المميزات', servicesTitle:'عنوان قسم «ماذا نقدّم»' };
-const SETTING_LABELS = { siteName:'اسم الموقع', siteNameEn:'الاسم بالإنجليزية', tagline:'الشعار النصي', announcement:'شريط الإعلان العلوي', phone:'رقم الهاتف', whatsapp:'رقم واتساب (بالصيغة الدولية بدون +)', email:'البريد الإلكتروني', address:'العنوان', hours:'ساعات العمل', instagram:'رابط إنستغرام', tiktok:'رابط تيك توك', x:'رابط منصة X', deliveryFee:'رسوم التوصيل (ريال)', freeDeliveryOver:'توصيل مجاني للطلبات فوق (ريال)', seoTitle:'عنوان الموقع في محركات البحث', seoDescription:'وصف الموقع في محركات البحث' };
+const SETTING_LABELS = { siteName:'اسم الموقع', siteNameEn:'الاسم بالإنجليزية', tagline:'الشعار النصي', announcement:'شريط الإعلان العلوي', welcomeTitle:'عنوان نافذة الترحيب', welcomeText:'نص نافذة الترحيب', welcomeCode:'كود الخصم في نافذة الترحيب (اتركه فارغًا لإخفائه)', phone:'رقم الهاتف', whatsapp:'رقم واتساب (بالصيغة الدولية بدون +)', email:'البريد الإلكتروني', address:'العنوان', hours:'ساعات العمل', instagram:'رابط إنستغرام', tiktok:'رابط تيك توك', x:'رابط منصة X', deliveryFee:'رسوم التوصيل (ريال)', freeDeliveryOver:'توصيل مجاني للطلبات فوق (ريال)', seoTitle:'عنوان الموقع في محركات البحث', seoDescription:'وصف الموقع في محركات البحث' };
 
 function objectForm(objName, labels) {
   return `<div class="form-grid">${Object.entries(labels).map(([key, label]) => {
